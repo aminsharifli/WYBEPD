@@ -1,6 +1,12 @@
 node_modules
 dist
 dist-ssr
+.env
+.env.*
+.vercel/
+/data/
+/uploads/
+*.sqlite*
 *.local
 .DS_Store
 .vscode/*

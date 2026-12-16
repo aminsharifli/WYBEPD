@@ -1,4 +1,5 @@
-const CASE_FILES_URL = 'https://6a96b37d0e3240db90614f54.mockapi.io/LSPD/Dosyalar'
+import { apiRequest } from './api'
+const CASE_FILES_URL = '/case-files'
 
 function responseError(response) {
   const error = new Error(`Sunucu isteği başarısız oldu (${response.status}).`)
@@ -7,70 +8,35 @@ function responseError(response) {
 }
 
 export async function listCaseFiles() {
-  const response = await fetch(CASE_FILES_URL)
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  return apiRequest(CASE_FILES_URL)
 }
 
 export async function saveCaseFile(payload) {
-  const response = await fetch(CASE_FILES_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  return apiRequest(CASE_FILES_URL, { method: 'POST', body: JSON.stringify(payload) })
 }
 
 export async function updateCaseFileStatus(id, status) {
-  const response = await fetch(`${CASE_FILES_URL}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status }),
-  })
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  return apiRequest(`${CASE_FILES_URL}/${id}`, { method: 'PUT', body: JSON.stringify({ status }) })
 }
 
 export async function updateCaseFileRecord(id, changes) {
-  const currentResponse = await fetch(`${CASE_FILES_URL}/${id}`)
-  if (!currentResponse.ok) throw responseError(currentResponse)
-  const current = await currentResponse.json()
-  const response = await fetch(`${CASE_FILES_URL}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...current, ...changes }),
-  })
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  const current = await apiRequest(`${CASE_FILES_URL}/${id}`)
+  return apiRequest(`${CASE_FILES_URL}/${id}`, { method: 'PUT', body: JSON.stringify({ ...current, ...changes }) })
 }
 
 export async function approveCaseFile(id, amirApproval) {
-  const response = await fetch(`${CASE_FILES_URL}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ amirApproval }),
-  })
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  return apiRequest(`${CASE_FILES_URL}/${id}`, { method: 'PUT', body: JSON.stringify({ amirApproval }) })
 }
 
 export async function updateCaseFile(id, payload) {
-  const response = await fetch(`${CASE_FILES_URL}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  if (!response.ok) throw responseError(response)
-  return response.json()
+  return apiRequest(`${CASE_FILES_URL}/${id}`, { method: 'PUT', body: JSON.stringify(payload) })
 }
 
 export async function deleteCaseFile(id) {
-  const response = await fetch(`${CASE_FILES_URL}/${id}`, { method: 'DELETE' })
-  if (!response.ok) throw responseError(response)
+  return apiRequest(`${CASE_FILES_URL}/${id}`, { method: 'DELETE' })
 }
 
-// Uygulamanın form alanları ile MockAPI'deki alan adları arasındaki tek kaynak eşleme.
+// Uygulamanın form alanları ile API alan adları arasındaki tek kaynak eşleme.
 async function compressEvidenceImage(source) {
   if (!source) return ''
 
@@ -91,7 +57,7 @@ async function compressEvidenceImage(source) {
       context.fillStyle = '#ffffff'
       context.fillRect(0, 0, width, height)
       context.drawImage(image, 0, 0, width, height)
-      // JPEG ve %60 kalite, MockAPI isteğini gereksiz büyük Base64 verilerinden korur.
+      // JPEG ve %60 kalite, API isteğini gereksiz büyük Base64 verilerinden korur.
       resolve(canvas.toDataURL('image/jpeg', 0.6))
     }
     image.onerror = () => resolve('')

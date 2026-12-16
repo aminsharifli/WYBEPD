@@ -5,21 +5,46 @@
   "type": "module",
   "description": "LSPD criminal case file & report generator for FiveM roleplay — exports the document as a high-quality PNG.",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -n API,WEB -c blue,green \"npm:server\" \"vite\"",
     "build": "vite build",
-    "preview": "vite preview"
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "server": "tsx server/local.ts",
+    "migrate:postgres": "tsx server/migratePostgres.ts",
+    "start": "npm run build && npm run server"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.1",
+    "bcryptjs": "^2.4.3",
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "helmet": "^8.0.0",
     "html2canvas": "^1.4.1",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.441.0",
+    "pg": "^8.23.1",
+    "pg-connection-string": "^2.14.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.13.4",
+    "@types/pg": "^8.23.1",
+    "@types/pg-connection-string": "^0.1.1",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
     "vite": "^5.4.8"
   }
 }
