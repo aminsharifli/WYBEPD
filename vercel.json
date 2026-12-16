@@ -3,7 +3,10 @@
   "buildCommand": "npm run typecheck && npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/[...path].ts": {
+    "api/[resource].ts": {
+      "maxDuration": 30
+    },
+    "api/[resource]/[actionOrId].ts": {
       "maxDuration": 30
     }
   }
