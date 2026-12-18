@@ -5,8 +5,8 @@ export default function SplashScreen({ leaving }) {
     <div className={`splash-screen ${leaving ? 'splash-screen--leaving' : ''}`} aria-label="Yükleniyor">
       <div className="splash-content">
         <RiceBadge className="h-32 w-32 sm:h-40 sm:w-40" />
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.45em] text-[#1680ff]">WYBE-LSPD</p>
-        <p className="mt-2 text-sm uppercase tracking-[0.28em] text-slate-300">Los Santos Polis Departmanı</p>
+        <p className="splash-brand mt-4 text-sm font-semibold">WYBE-LSPD</p>
+        <p className="mt-1.5 text-xs text-slate-400">Los Santos Polis Departmanı</p>
       </div>
     </div>
   )

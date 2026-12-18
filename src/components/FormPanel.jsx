@@ -19,10 +19,10 @@ import OfficerMentionTextarea from './OfficerMentionTextarea'
 
 function Card({ icon: Icon, title, children }) {
   return (
-    <section className="rounded-lg border border-slate-800 bg-[#0d1626] p-4">
-      <header className="mb-4 flex items-center gap-2">
-        <Icon className="h-4 w-4 text-[#1680ff]" />
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-200">{title}</h2>
+    <section className="workspace-card workspace-form-card">
+      <header className="mb-4 flex items-center gap-2.5">
+        <Icon className="workspace-accent h-[18px] w-[18px]" />
+        <h2 className="text-sm font-semibold">{title}</h2>
       </header>
       <div className="space-y-3">{children}</div>
     </section>
@@ -55,24 +55,28 @@ export default function FormPanel({
   const internalDoc = ['Disiplin Soruşturması', 'Şikayet Raporu / İhbar', 'İç İşleri Soruşturma', 'Soruşturma Süresince Görevden Uzaklaştırma'].includes(form.docType)
 
   return (
-    <div className="flex flex-col gap-4">
-      <button onClick={onNewFile} disabled={busy || saving} className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-bold uppercase tracking-[0.1em] text-slate-200 transition hover:border-[#1680ff]/60 hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-60">
-        <FilePlus2 className="h-4 w-4 text-[#1680ff]" /> Yeni Dosya
-      </button>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <button onClick={onDownload} disabled={busy || saving} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1680ff] px-4 py-3 text-sm font-bold uppercase tracking-[0.1em] text-[#0a0f1a] shadow-lg shadow-[#1680ff]/10 transition hover:bg-[#dbb463] disabled:cursor-not-allowed disabled:opacity-60">
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-          {busy ? 'Hazırlanıyor…' : 'PNG İNDİR & KAYDET'}
-        </button>
-        <button onClick={onSave} disabled={busy || saving} className="inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/50 bg-sky-500/10 px-4 py-3 text-sm font-bold uppercase tracking-[0.1em] text-sky-200 transition hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-60">
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          {saving ? 'Kaydediliyor…' : isEditing ? 'Değişiklikleri Kaydet' : 'Sisteme Kaydet'}
-        </button>
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className="workspace-card workspace-form-card space-y-3">
+        <div className="grid gap-2">
+          <button onClick={onNewFile} disabled={busy || saving} className="workspace-button">
+            <FilePlus2 className="h-4 w-4" /> Yeni Dosya
+          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button onClick={onDownload} disabled={busy || saving} className="workspace-button">
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+              {busy ? 'Hazırlanıyor…' : 'PNG İndir & Kaydet'}
+            </button>
+            <button onClick={onSave} disabled={busy || saving} className="workspace-button workspace-button-primary">
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+              {saving ? 'Kaydediliyor…' : isEditing ? 'Değişiklikleri Kaydet' : 'Sisteme Kaydet'}
+            </button>
+          </div>
+        </div>
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-400">
+          <input type="checkbox" checked={clearAfterSave} onChange={(event) => setClearAfterSave(event.target.checked)} className="workspace-checkbox h-4 w-4 shrink-0" />
+          Kaydedince formu temizle ve yeni dosya aç
+        </label>
       </div>
-      <label className="-mt-1 flex cursor-pointer items-center gap-2 text-xs text-slate-400">
-        <input type="checkbox" checked={clearAfterSave} onChange={(event) => setClearAfterSave(event.target.checked)} className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-[#1680ff] focus:ring-[#1680ff]/30" />
-        Kaydedince formu temizle ve yeni dosya aç
-      </label>
 
       <Card icon={FileText} title="Belge Türü & Durum">
         <SelectField
@@ -99,13 +103,13 @@ export default function FormPanel({
               id="caseId"
               value={form.caseId}
               onChange={(e) => setField('caseId', e.target.value)}
-              className="w-full flex-1 rounded-md border border-slate-700/80 bg-slate-950/60 px-3 py-2 font-mono text-sm text-slate-100 outline-none transition focus:border-sky-500/70 focus:ring-2 focus:ring-sky-500/20"
+              className="workspace-input min-w-0 flex-1 px-3 py-2 font-mono text-sm"
             />
             <button
               type="button"
               onClick={onRegenerateId}
               title="Yeni numara üret"
-              className="grid w-10 shrink-0 place-items-center rounded-md border border-slate-700 bg-slate-900 text-slate-300 transition hover:text-white"
+              className="workspace-button workspace-icon-button"
             >
               <RefreshCw className="h-4 w-4" />
             </button>
@@ -130,8 +134,8 @@ export default function FormPanel({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-md border border-slate-700/80 bg-slate-950/60 px-3 py-2"><span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Memur</span><span className="mt-1 block text-sm text-slate-100">{form.officerName || '—'}</span></div>
-          <div className="rounded-md border border-slate-700/80 bg-slate-950/60 px-3 py-2"><span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Rozet No</span><span className="mt-1 block font-mono text-sm text-slate-100">{form.badgeNumber || '—'}</span></div>
+          <div className="workspace-inset min-w-0 px-3 py-2"><span className="block text-xs text-slate-400">Memur</span><span className="mt-1 block break-words text-sm">{form.officerName || '—'}</span></div>
+          <div className="workspace-inset min-w-0 px-3 py-2"><span className="block text-xs text-slate-400">Rozet No</span><span className="mt-1 block break-words font-mono text-sm">{form.badgeNumber || '—'}</span></div>
         </div>
 
         <TextField
@@ -151,7 +155,7 @@ export default function FormPanel({
           value={form.sectionTitle}
           onChange={(e) => setField('sectionTitle', e.target.value)}
         />
-        <div><Label htmlFor="narrative">{personnelDoc ? 'Değerlendirme Açıklaması' : internalDoc ? 'Soruşturma Açıklaması' : 'Detaylı Açıklama'} · Memur etiketlemek için @ yazın</Label><OfficerMentionTextarea id="narrative" rows={9} placeholder="Açıklamanızı yazın. Memur etiketlemek için @ ile arayın…" value={form.narrative} onChange={(value) => setField('narrative', value)} roster={roster} users={users} className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-sm leading-6 text-white outline-none placeholder:text-slate-500 focus:border-sky-500" /></div>
+        <div><Label htmlFor="narrative">{personnelDoc ? 'Değerlendirme Açıklaması' : internalDoc ? 'Soruşturma Açıklaması' : 'Detaylı Açıklama'} · Memur etiketlemek için @ yazın</Label><OfficerMentionTextarea id="narrative" rows={9} placeholder="Açıklamanızı yazın. Memur etiketlemek için @ ile arayın…" value={form.narrative} onChange={(value) => setField('narrative', value)} roster={roster} users={users} className="workspace-input w-full resize-y px-3 py-3 text-sm leading-6" /></div>
         <TextArea
           label={personnelDoc ? 'Karar ve Dayanaklar — her satıra bir madde' : internalDoc ? 'İddialar ve İnceleme Bulguları — her satıra bir madde' : 'Suçlamalar / İhlaller — her satıra bir suçlama'}
           id="charges"
@@ -175,13 +179,11 @@ export default function FormPanel({
             addFiles(e.dataTransfer.files)
           }}
           onClick={() => fileRef.current?.click()}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-4 py-8 text-center transition ${
-            dragOver ? 'border-[#1680ff] bg-[#1680ff]/10' : 'border-slate-700 hover:border-slate-500'
-          }`}
+          className={`workspace-dropzone flex cursor-pointer flex-col items-center justify-center gap-2 px-4 py-8 text-center${dragOver ? ' is-dragging' : ''}`}
         >
           <Upload className="h-6 w-6 text-slate-400" />
           <p className="text-sm text-slate-300">
-            Görselleri buraya sürükleyin veya <span className="text-[#1680ff]">seçin</span>
+            Görselleri buraya sürükleyin veya <span className="workspace-accent">seçin</span>
           </p>
           <p className="text-[11px] text-slate-500">Sabıka fotoğrafı · olay yeri · kanıt görüntüleri — PNG / JPG</p>
           <input
@@ -202,7 +204,7 @@ export default function FormPanel({
             {evidence.map((ev, i) => (
               <li
                 key={ev.id}
-                className="flex gap-3 rounded-lg border border-slate-800 bg-slate-900/50 p-2"
+                className="workspace-inset flex gap-3 p-2"
               >
                 <img
                   src={ev.src}
@@ -226,7 +228,7 @@ export default function FormPanel({
                     value={ev.caption}
                     onChange={(e) => updateCaption(ev.id, e.target.value)}
                     placeholder="Açıklama / fotoğraf başlığı…"
-                    className="w-full rounded border border-slate-700 bg-slate-950/60 px-2 py-1 text-xs text-slate-200 outline-none focus:border-sky-500"
+                    className="workspace-input w-full px-2 py-1 text-xs"
                   />
                 </div>
               </li>
@@ -235,7 +237,7 @@ export default function FormPanel({
         )}
       </Card>
 
-      <p className="flex items-start gap-2 rounded-lg border border-slate-800 bg-[#0d1626] p-3 text-[11px] leading-relaxed text-slate-500">
+      <p className="workspace-card flex items-start gap-2 p-3 text-xs leading-relaxed text-slate-400">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-slate-600" />
         Bu araç yalnızca FiveM rol yapma amacıyla kullanılmalıdır. Oluşturulan belgeler kurgusaldır ve hiçbir hukuki
         geçerliliği yoktur.

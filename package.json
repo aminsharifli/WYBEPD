@@ -5,12 +5,14 @@
   "type": "module",
   "description": "LSPD criminal case file & report generator for FiveM roleplay — exports the document as a high-quality PNG.",
   "scripts": {
-    "dev": "concurrently -k -n API,WEB -c blue,green \"npm:server\" \"vite\"",
+    "dev": "concurrently -k -n API,WEB -c blue,green \"npm:server:watch\" \"vite\"",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "server": "tsx server/local.ts",
+    "server:watch": "tsx watch server/local.ts",
     "migrate:postgres": "tsx server/migratePostgres.ts",
+    "migrate:profile": "tsx server/migrateProfile.ts",
     "start": "npm run build && npm run server"
   },
   "dependencies": {

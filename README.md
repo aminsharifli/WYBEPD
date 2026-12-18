@@ -71,3 +71,5 @@ src/
 Beklenen SQLite sayıları kullanıcı 21, rütbe 16, tim 8, roster 15, slider 4, yorum 14 ve dosya 5. Kullanıcı kimlikleri ile bcrypt şifre özetleri aynı şekilde aktarılır. Yerel geliştirme için `.env` dosyasında geliştirme PostgreSQL adresini `DATABASE_URL` olarak tanımlayın, bu veritabanını migrasyonla hazırlayın ve `npm run dev` komutunu çalıştırın.
 
 Slider yönetimi HTTP veya HTTPS görsel adresi kabul eder. Mevcut yerel slider görseli Vite'ın statik dosyaları arasında aynı URL'den sunulur. SQLite dosyaları, yerel yüklemeler ve ortam değişkeni dosyaları Git ve Vercel yüklemelerinin dışında tutulur.
+
+Profil bannerı ve hizmet geçmişi için, bu sürüm yayınlanmadan önce hedef PostgreSQL veritabanında bir kez `npm run migrate:profile` çalıştırın. Komut `DATABASE_URL_UNPOOLED` kullanır ve mevcut kayıtları silmeden şemayı ekler. Yeni işlemler bu profil sürümü devreye girdikten sonra kaydedilir. Eski dosya ve yorum kayıtları üzerinden yalnızca mevcut geçmiş gösterilir.

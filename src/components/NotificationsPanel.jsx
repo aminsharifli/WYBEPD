@@ -19,7 +19,14 @@ function MessageWithMentions({ item, onOpen, onMention }) {
 
 export default function NotificationsPanel({ items, unreadCount, onOpen, onMention, onDelete, onClose }) {
   return <section className="notification-panel" aria-label="Bildirimler">
-    <header><div><Bell className="h-4 w-4 text-sky-300" /><strong>Bildirimler</strong><span>{unreadCount} yeni</span></div><button type="button" onClick={onClose} aria-label="Bildirimleri kapat"><X className="h-4 w-4" /></button></header>
+    <header>
+      <div>
+        <Bell className="h-4 w-4 text-sky-300" />
+        <strong>Bildirimler</strong>
+        {unreadCount > 0 && <span>{unreadCount} yeni</span>}
+      </div>
+      <button type="button" onClick={onClose} aria-label="Bildirimleri kapat"><X className="h-4 w-4" /></button>
+    </header>
     <div className="notification-list">{items.length ? items.map((item) => {
       if (item.type === 'announcement') return <article key={item.id} className={`announcement-notification${item.readAt ? ' is-read' : ''}`}>
         <header><div><Megaphone className="h-4 w-4" /><span>GENEL DUYURU</span></div><div className="announcement-head-actions">{!item.readAt && <i>YENİ</i>}{item.canDelete && <button type="button" aria-label="Duyuruyu sil" title="Duyuruyu sil" onClick={() => onDelete(item)} className="announcement-delete"><Trash2 className="h-4 w-4" /></button>}</div></header>
