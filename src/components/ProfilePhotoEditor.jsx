@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Check, ImagePlus, Pencil, X } from 'lucide-react'
+import { Check, Pencil, Plus, X } from 'lucide-react'
 import { checkProfileImageUrl, maxProfileImageUrlLength, normalizeProfileImageUrl } from '../lib/profileImage'
 import { cropFromSelection, croppedImageLink, initialCrop, splitImageCrop } from '../lib/imageCrop'
 import ImageCropPreview from './ImageCropPreview'
@@ -13,7 +13,7 @@ export default function ProfilePhotoEditor({ src = '', onChangePhoto, kind = 'av
   const inputId = useId()
   const avatar = kind === 'avatar'
   const slide = kind === 'slide'
-  const title = avatar ? 'Profil fotoğrafını değiştir' : slide ? 'Slayt görseli ekle' : 'Profil bannerını değiştir'
+  const title = avatar ? 'Profil fotoğrafını değiştir' : slide ? 'Yeni Slider Ekle' : 'Profil bannerını değiştir'
   const output = avatar ? { width: 512, height: 512 } : slide ? { width: 1600, height: 900 } : { width: 1500, height: 450 }
   const [urlInput, setUrlInput] = useState('')
   const [source, setSource] = useState(null)
@@ -96,7 +96,7 @@ export default function ProfilePhotoEditor({ src = '', onChangePhoto, kind = 'av
       {avatar ? <>
         <PersonAvatar src={src} className="profile-hero-avatar" />
         <span className="profile-photo-overlay" aria-hidden="true"><Pencil /></span>
-      </> : <>{slide ? <ImagePlus /> : <Pencil />}<span>{slide ? title : 'Bannerı değiştir'}</span></>}
+      </> : <>{slide ? <Plus /> : <Pencil />}<span>{slide ? title : 'Bannerı değiştir'}</span></>}
     </button>
     <dialog ref={dialogRef} className="workspace-dialog profile-photo-dialog media-editor-dialog" aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); if (!saving) closeEditor() }}>

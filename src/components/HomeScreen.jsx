@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ArrowRight, Bell, BookOpen, CarFront, CircleAlert, FileText, Info, Pause, Play, Radio, ShieldCheck, TriangleAlert, Users } from 'lucide-react'
+import { ArrowRight, Bell, BookOpen, CircleAlert, FileText, Info, Pause, Play, Radio, ShieldCheck, TriangleAlert, Users } from 'lucide-react'
 import { listSlides } from '../lib/sliderApi'
 import { formatTurkeyDateTime } from '../lib/helpers'
 import { splitImageCrop } from '../lib/imageCrop'
@@ -164,7 +164,6 @@ export default function HomeScreen({ onNavigate, onOpenCaseFile, onOpenNotificat
     [ShieldCheck, pending, 'Bekleyen Dosya'],
     [FileText, open, 'Açık dosya'],
     [Users, schema?.roster?.length ?? users.length, 'Personel'],
-    [CarFront, '—', 'Hizmet Araçları'],
   ]
 
   return (
